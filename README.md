@@ -54,9 +54,9 @@ O programa criará automaticamente o arquivo `dados.json` com algumas seleções
 
 ## 4. Relatório de Uso de IA
 
-1. **Quais ferramentas de IA foram utilizadas, se houver:** O sistema foi idealizado, desenhado e estruturado com auxílio de assistente virtual baseada em IA (Gemini).
-2. **Para quais finalidades a IA foi utilizada:** A IA auxiliou na ideação da estrutura do programa (design das funcionalidades requeridas) e foi utilizada na geração primária do código fonte (`main.py`) e do `README.md`.
-3. **Quais partes do trabalho tiveram apoio da IA, como ideias, código, revisão, testes ou explicações:** A geração do código `main.py`, a implementação das validações (`try/except`), e a criação deste arquivo `README.md`.
-4. **Quais partes foram escritas, modificadas, testadas ou decididas por você:** As decisões referentes à arquitetura do dicionário central, à escolha das chaves a serem utilizadas, os ajustes visuais nos menus de `print()` (formatação de texto), a revisão das validações e execução de comandos Git.
+1. **Quais ferramentas de IA foram utilizadas, se houver:** O sistema foi idealizado (perguntei qual seria a melhor escolha de tema e como estruturar) e revisado com auxílio de assistente virtual baseada em IA (Gemini), usando agentes (Antigravity CLI).
+2. **Para quais finalidades a IA foi utilizada:** A IA auxiliou na ideação da estrutura do programa (design das funcionalidades requeridas) e foi utilizada na geração do `README.md`.
+3. **Quais partes do trabalho tiveram apoio da IA, como ideias, código, revisão, testes ou explicações:** A ideia de tema, a criação deste arquivo `README.md` e arevisão.
+4. **Quais partes foram escritas, modificadas, testadas ou decididas por você:** As decisões referentes à arquitetura do dicionário central, à escolha das chaves a serem utilizadas, os ajustes visuais nos menus de `print()` (formatação de texto), o main.py, a revisão das validações e execução de comandos Git.
 5. **Que respostas da IA foram aceitas, adaptadas ou rejeitadas:** A estrutura proposta pela IA com base nas orientações descritas no arquivo de assignment fornecido pelo professor foram inteiramente aceitas, mas eu certifiquei-me de que cobriam todos os requisitos obrigatórios, como validação de inputs (tratamento de caso de borda para número não inserido e chave ausente).
 6. **Que erros, limitações ou sugestões inadequadas foram identificadas nas respostas da IA:** A IA tendia a ser complexa demais de início se não fosse bem comandada. O desafio foi garantir que ela se restringisse a não usar bibliotecas externas proibidas como `pandas`, limitando o uso a `json` para persistência, tal qual instruído.
