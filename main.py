@@ -31,7 +31,7 @@ def salvar_dados(dados):
 
 def exibir_menu():
     print("\n" + "="*45)
-    print(" 🏆 SISTEMA DE PARTICIPAÇÕES NA COPA 🏆 ")
+    print("SISTEMA DE PARTICIPAÇÕES NA COPA")
     print("="*45)
     print("1. Buscar seleção")
     print("2. Listar todas as seleções")
@@ -48,14 +48,14 @@ def buscar_selecao(dados):
     if nome in dados:
         edicoes = sorted(dados[nome]["edicoes"])
         qtd = len(edicoes)
-        print(f"\n✅ {nome} participou de {qtd} edições da Copa do Mundo.")
+        print(f"\n{nome} participou de {qtd} edições da Copa do Mundo.")
         print(f"Edições: {', '.join(map(str, edicoes))}")
     else:
-        print(f"\n❌ Seleção '{nome}' não encontrada.")
+        print(f"\nSeleção '{nome}' não encontrada.")
 
 def listar_todas(dados):
     if not dados:
-        print("\n❌ Nenhuma seleção cadastrada.")
+        print("\nNenhuma seleção cadastrada.")
         return
     
     print("\n" + "-"*35)
@@ -69,7 +69,7 @@ def listar_todas(dados):
 
 def selecao_mais_participacoes(dados):
     if not dados:
-        print("\n❌ Nenhuma seleção cadastrada.")
+        print("\nNenhuma seleção cadastrada.")
         return
     
     mais_participacoes = 0
@@ -83,7 +83,7 @@ def selecao_mais_participacoes(dados):
         elif qtd == mais_participacoes:
             selecoes_topo.append(nome)
             
-    print(f"\n⭐ Maior número de participações: {mais_participacoes}")
+    print(f"\nMaior número de participações: {mais_participacoes}")
     print(f"Seleção(ões): {', '.join(selecoes_topo)}")
 
 def selecoes_por_edicao(dados):
@@ -91,7 +91,7 @@ def selecoes_por_edicao(dados):
     try:
         ano = int(ano_str)
     except ValueError:
-        print("\n❌ Ano inválido. Digite apenas números.")
+        print("\nAno inválido. Digite apenas números.")
         return
         
     participantes = []
@@ -100,46 +100,46 @@ def selecoes_por_edicao(dados):
             participantes.append(nome)
             
     if participantes:
-        print(f"\n⚽ {len(participantes)} seleções registradas participaram em {ano}:")
+        print(f"\n{len(participantes)} seleções registradas participaram em {ano}:")
         for p in sorted(participantes):
             print(f" - {p}")
     else:
-        print(f"\n❌ Nenhuma seleção registrada participou no ano de {ano}.")
+        print(f"\nNenhuma seleção registrada participou no ano de {ano}.")
 
 def cadastrar_selecao(dados):
     nome = input("Digite o nome da nova seleção: ").strip().title()
     if nome in dados:
-        print("\n❌ Seleção já cadastrada! Use a opção de adicionar participação.")
+        print("\nSeleção já cadastrada! Use a opção de adicionar participação.")
         return
         
     ano_str = input("Digite o ano da primeira participação registrada: ")
     try:
         ano = int(ano_str)
     except ValueError:
-        print("\n❌ Ano inválido. Operação cancelada.")
+        print("\nAno inválido. Operação cancelada.")
         return
         
     dados[nome] = {"edicoes": [ano]}
-    print(f"\n✅ Seleção '{nome}' cadastrada com sucesso!")
+    print(f"\nSeleção '{nome}' cadastrada com sucesso!")
 
 def adicionar_participacao(dados):
     nome = input("Digite o nome da seleção: ").strip().title()
     if nome not in dados:
-        print(f"\n❌ Seleção '{nome}' não encontrada. Cadastre a seleção primeiro.")
+        print(f"\nSeleção '{nome}' não encontrada. Cadastre a seleção primeiro.")
         return
         
     ano_str = input("Digite o ano da nova participação: ")
     try:
         ano = int(ano_str)
     except ValueError:
-        print("\n❌ Ano inválido. Operação cancelada.")
+        print("\nAno inválido. Operação cancelada.")
         return
         
     if ano in dados[nome]["edicoes"]:
-        print(f"\n⚠️ O ano {ano} já está registrado para a seleção '{nome}'.")
+        print(f"\nO ano {ano} já está registrado para a seleção '{nome}'.")
     else:
         dados[nome]["edicoes"].append(ano)
-        print(f"\n✅ Participação em {ano} adicionada para '{nome}'.")
+        print(f"\nParticipação em {ano} adicionada para '{nome}'.")
 
 def remover_selecao(dados):
     nome = input("Digite o nome da seleção que deseja remover: ").strip().title()
@@ -147,11 +147,11 @@ def remover_selecao(dados):
         confirmacao = input(f"Tem certeza que deseja remover '{nome}'? (s/n): ").strip().lower()
         if confirmacao == 's':
             del dados[nome]
-            print(f"\n✅ Seleção '{nome}' removida com sucesso.")
+            print(f"\nSeleção '{nome}' removida com sucesso.")
         else:
-            print("\n⚠️ Operação cancelada.")
+            print("\nOperação cancelada.")
     else:
-        print(f"\n❌ Seleção '{nome}' não encontrada.")
+        print(f"\nSeleção '{nome}' não encontrada.")
 
 def main():
     dados = carregar_dados()
@@ -180,7 +180,7 @@ def main():
             print("Saindo... Obrigado por usar o sistema da Copa do Mundo!")
             break
         else:
-            print("\n❌ Opção inválida. Tente novamente.")
+            print("\nOpção inválida. Tente novamente.")
 
 if __name__ == "__main__":
     main()
